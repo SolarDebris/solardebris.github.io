@@ -4,6 +4,11 @@
 
 
 
+html {
+  min-height: 100%;
+  background: #282a36;
+}
+
 body {
   margin: 0;
   font-family: "JetBrainsMono NF", "Space Grotesk", "Inconsolata", Arial, sans-serif;
@@ -77,6 +82,13 @@ code {
   font-family: "JetBrainsMono Nerd Font";
   src: url("../public/fonts/JetBrainsMonoNerdFont-Regular.ttf") format("truetype");
 }
+
+.page-loading { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: rgba(40, 42, 54, .96); }
+.page-loading-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; background: rgba(98, 114, 164, .3); }
+.page-loading-track span { display: block; width: 35%; height: 100%; background: #8be9fd; box-shadow: 0 0 12px rgba(139, 233, 253, .8); animation: page-loading-slide .9s ease-in-out infinite; }
+@keyframes page-loading-slide { from { transform: translateX(-110%); } to { transform: translateX(390%); } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .page-loading-track span { animation-duration: 2s; } }
 
 @font-face {
   font-family: "SpaceMono Nerd Font";

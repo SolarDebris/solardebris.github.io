@@ -13,13 +13,13 @@ const spaceGrotesk = localFont({
 const Contact = () => {
   return (
     <Layout> 
-        <div className="flex justify-center pt-10 pb-10">
-          <div className="pt-8 sm:pt-14 bg-dr-current_line/40 w-11/12 sm:w-2/5 h-full rounded-lg max-w-4xl">
-            <div className="text-5xl text-dr-red font-bold p-10 flex justify-center">
+        <div className="flex justify-center px-4 py-6 sm:py-10">
+          <div className="pt-6 sm:pt-14 bg-dr-current_line/40 w-full sm:w-2/5 h-full rounded-lg max-w-4xl">
+            <div className="text-4xl sm:text-5xl text-dr-red font-bold px-5 py-8 sm:p-10 flex justify-center text-center">
               <h1 className={spaceGrotesk.className}>Contact Me</h1>
             </div>
-            <div className="text-lg text-dr-foreground p-5 pb-16 flex justify-center">
-              <ul>
+            <div className="text-base sm:text-lg text-dr-foreground px-6 pb-10 sm:pb-16 flex justify-center">
+              <ul className="space-y-3 break-words min-w-0">
                 <li>
                   <Markunread />: alexanderschmith@protonmail.com
                 </li>

@@ -105,12 +105,16 @@ functions.</p>
 3. write(1, &amp;stack\_addr, 8)
 4. ptrace(PTRACE\_PEEKDATA, scotty\_pid, &amp;flag\_addr, &amp;stack\_addr) # until we fully get flag
 5. write(1, &amp;stack\_addr, 0x30)</code></pre>
-<p>There were also a few tricks that I got caught with with ptrace</p>
-<blockquote>
-<p>The first is that this program expects a small pid, anything with a
-big enough pid will break To enable ptrace for this exploit run this
-command <code>echo 0 &gt; /proc/sys/kernel/yama/ptrace_scope</code></p>
-</blockquote>
+<p>There were also a few things that I got stuck on with with ptrace/
+this binary.</p>
+<ol type="1">
+<li>The first is that this program expects a small pid, anything with a
+big enough pid will break this is because when printing the pid it only
+prints 8 characters.</li>
+<li>To enable ptrace for this exploit run this command
+<code>echo 0 &gt; /proc/sys/kernel/yama/ptrace_scope</code> otherwise
+the ptrace attach will fail</li>
+</ol>
 <h4 id="setting-up-an-srop-chain">Setting up an SROP Chain</h4>
 <p>Now we have to setup the srop chain so that we can perform as many
 srop calls as we want. To do this we have to create a fake stack. We
@@ -557,6 +561,11 @@ key, but have an IV filled with 0s. Then we can xor the ciphertext that
 we generated with the original ciphertext to get the iv that was
 used.</p>
 <p>Now that we have the IV we can decrypt it and get the flag.</p>
+<h4 id="getting-iv">Getting IV</h4>
+<blockquote>
+<p>0x0 ^ KEY -&gt; AES_ENCRYPT(KEY,PLAINTEXT) -&gt; TEST_CIPHERTEXT
+TEST_CIPHERTEXT ^ CIPHERTEXT = IV</p>
+</blockquote>
 <blockquote>
 <p>python encrypt.py b’dC$_1epK
 shctf{th1s_was_ju5t_a_big_d1str4ction}’</p>

@@ -1,7 +1,7 @@
 import "/app/globals.scss";
 import * as React from "react";
-import { Paper, Chip, Stack, CssBaseline, Container } from "@mui/material";
-import DOMPurify from "dompurify";
+import Link from "next/link";
+import { Paper, Chip } from "@mui/material";
 import Tag from "../components/tag.tsx";
 import SellOutlinedIcon from '@mui/icons-material/SellOutlined';
 
@@ -30,24 +30,26 @@ const ArticleBox: React.FC<Post> = (props) => {
   const categories = Array.isArray(category) ? category : [category];
 
   return (
-    <Paper elevation={12}>
-      <h2  className="text-dr-orange font-bold pt-5 pb-2 text-2xl underline mb-4 underline-offset-8 decoration-2">
-        <a href={"/posts/" + props.id}>
+    <Paper elevation={12} className="article-card">
+      <h2 className="text-dr-orange font-bold text-xl sm:text-2xl underline underline-offset-8 decoration-2 text-center">
+        <Link href={"/posts/" + props.id}>
             {props.metadata.title}
-        </a>
+        </Link>
       </h2>
-      <div className="flex px-4 sm:px-28 justify-center flex-wrap gap-1">
+      <div className="flex justify-center items-center flex-wrap gap-2">
         <SellOutlinedIcon/>
         {categories.map((category,key) => (
             <Tag key={key} name={category}/>
         ))}
       </div>
-      <h6 className="text-dr-purple py-1">By SolarDebris</h6>
-      <h6 className="text-dr-foreground py-0 ">{props.metadata.date}</h6>
-      <p className="text-dr-foreground py-7">{props.metadata.description}</p>
+      <div className="article-card-meta">
+        <h6 className="text-dr-purple">By SolarDebris</h6>
+        <h6 className="text-dr-foreground">{props.metadata.date}</h6>
+      </div>
+      <p className="text-dr-foreground article-card-description">{props.metadata.description}</p>
       <Chip
         label="Read More"
-        component="a"
+        component={Link}
         href={"/posts/" + props.id}
         clickable
       />
