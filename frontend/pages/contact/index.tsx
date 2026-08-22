@@ -19,9 +19,9 @@ const Contact = () => {
               <h1 className={spaceGrotesk.className}>Contact Me</h1>
             </div>
             <div className="text-base sm:text-lg text-dr-foreground px-6 pb-10 sm:pb-16 flex justify-center">
-              <ul className="space-y-3 break-words min-w-0">
+              <ul className="space-y-3 break-words min-w-0 contact-list">
                 <li>
-                  <Markunread />: alexanderschmith@protonmail.com
+                  <Markunread />:<a href="mailto:alexanderschmith@protonmail.com"> alexanderschmith@protonmail.com</a>
                 </li>
                 <li>
                   <GitHub />:{" "}

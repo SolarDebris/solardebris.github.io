@@ -3,11 +3,11 @@ import React, { useEffect, useState } from "react";
 import "./article.scss";
 import Layer from "../../components/layout.tsx";
 import ArticleBox from "../../components/article_box.tsx";
+import { getApiUrl } from "../../lib/api";
 
 interface Post {
-  id: number;
+  id: string;
   metadata: Metadata;
-  content: string;
 }
 
 interface Metadata {
@@ -29,7 +29,7 @@ const spaceGrotesk = localFont({
 
 export async function  getServerSideProps() {
   try {
-    const res = await fetch("http://localhost:5000/posts");
+    const res = await fetch(`${getApiUrl()}/posts`);
     if (!res.ok) throw new Error("Posts request failed");
     const posts: Post[] = await res.json();
     return { props: { initialPosts: posts, initialError: false } };
@@ -46,7 +46,7 @@ const Posts: React.FC<PostsProps> = ({ initialPosts, initialError }) => {
   const [hasError, setHasError] = useState(initialError);
 
 useEffect(() => { if (!initialError && Object.keys(initialPosts).length === 0) {
-      fetch("http://localhost:5000/posts", {
+      fetch(`${getApiUrl()}/posts`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -78,7 +78,7 @@ useEffect(() => { if (!initialError && Object.keys(initialPosts).length === 0) {
                     <ArticleBox
                       key={post.id}
                       metadata={post.metadata}
-                      content={post.content}
+                      content=""
                       id={post.id}
                     />
                 ))}

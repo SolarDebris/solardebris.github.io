@@ -1,8 +1,6 @@
 import "/app/globals.scss";
 import * as React from "react";
-import { Paper, Chip, Stack, CssBaseline, Container } from "@mui/material";
-import { ThemeProvider, createTheme } from "@mui/system";
-import DOMPurify from "dompurify";
+import { Chip } from "@mui/material";
 import localFont from "next/font/local";
 
 interface Tag {
@@ -17,15 +15,13 @@ const spaceGrotesk = localFont({
 
 const Tag: React.FC<Tag> = (props) => {
 
-  console.log("Tag Inside Component");
-  console.log(props.name);
-
   return (
 
-    <div className="px-2 opacity-85">
+    <div className="px-2 opacity-85 tag-wrapper">
 
         <Chip 
             className={spaceGrotesk.className}
+            tabIndex={0}
             sx={{
                 bgcolor: "#6272a4",
                 color: "#8be9fd",

@@ -3,15 +3,9 @@
 import * as React from "react";
 //import { Link, NavLink } from "react-router-dom";
 import Link from 'next/link';
-import Image from 'next/image';
 import localFont from 'next/font/local';
 import {
-  Avatar,
-  AppBar,
   IconButton,
-  Typography,
-  Toolbar,
-  Stack,
   Button,
 } from "@mui/material";
 import "/app/globals.scss";
@@ -27,17 +21,6 @@ const spaceGrotesk = localFont({
 
 
 const Navbar = () => {
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  console.log(spaceGrotesk.className);
-
   return (
     <div className="bg-dr-current_line text-dr-cyan w-full flex justify-center min-h-16">
         <div className="flex w-full max-w-4xl justify-between items-center px-4">
@@ -49,7 +32,9 @@ const Navbar = () => {
                     aria-label="logo"
                 >
                     <a href="https://github.com/SolarDebris">
-                        <Image src={Logo} alt="SD"  width="36" height="36" className="rounded-full"/>
+                        {/* A native image avoids Next 14's fetchPriority warning for this 36px icon. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={Logo.src} alt="SD" width="36" height="36" className="rounded-full"/>
                     </a>
                 </IconButton>
                 <p className={spaceGrotesk.className}>SolarDebris</p>

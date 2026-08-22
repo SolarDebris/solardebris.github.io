@@ -1,61 +1,62 @@
 from glob import glob
+from pathlib import Path
+
 from flask import Flask, jsonify
 from flask_cors import CORS
-import blog
-import os
-import jwt
+
 
 app = Flask(__name__)
-
 CORS(app, methods=["GET"], origins="*", send_wildcard=True)
-secret_key = os.getenv("SECRET_KEY")
-app.config['SECRET_KEY'] = secret_key
+
+CONTENT_ROOT = Path(__file__).resolve().parent.parent
+BLOG_ENTRIES = CONTENT_ROOT / "blog_entries"
+HTML_FILES = CONTENT_ROOT / "html_files"
+
+
+def available_articles():
+    articles = []
+    for markdown_name in glob(str(BLOG_ENTRIES / "*.md")):
+        markdown_path = Path(markdown_name)
+        html_path = HTML_FILES / f"{markdown_path.stem}.html"
+        if html_path.exists():
+            articles.append((markdown_path.stem, markdown_path, html_path))
+    return articles
+
+
+def parse_metadata(markdown_path):
+    post = markdown_path.read_text()
+    metadata = post.split("---")[1]
+    values = {}
+    for line in metadata.split("\n"):
+        key, separator, value = line.partition(":")
+        if separator:
+            values[key] = value
+    values["category"] = values["category"].split(",")
+    return values
+
+
+def serialize_post(slug, markdown_path, html_path, include_content=False):
+    post = {"id": slug, "metadata": parse_metadata(markdown_path)}
+    if include_content:
+        post["content"] = html_path.read_text()
+    return post
 
 
 @app.route("/posts", methods=["GET"])
 def posts():
-    articles = get_posts()
-    return articles
+    return {
+        slug: serialize_post(slug, markdown_path, html_path)
+        for slug, markdown_path, html_path in available_articles()
+    }
 
-def jwt_encode(payload):
-    token = jwt.encode(payload, secret_key, algorithm="HS256")
-    return token
 
-def get_posts():
-    posts = {}
+@app.route("/posts/<string:post_slug>", methods=["GET"])
+def post(post_slug):
+    for slug, markdown_path, html_path in available_articles():
+        if slug == post_slug:
+            return serialize_post(slug, markdown_path, html_path, include_content=True)
+    return jsonify({"error": "Post not found"}), 404
 
-    id = 0;
-
-    for file in glob("../blog_entries/**.md"):
-
-        filename = "../html_files/" + file.split("/")[2].split(".")[0] + ".html"
-
-        if not os.path.exists(filename):
-            continue
-
-        html_file = open(filename).read()
-
-        post = open(file, "r").read()
-        metadata = post.split("---")[1]
-
-        metadict = {}
-        postdict = {}
-        for line in metadata.split("\n"):
-            if len(line.split(":")) > 1:
-                metadict[line.split(":")[0]] = line.split(":")[1]
-
-        metadict["category"] = metadict["category"].split(",")
-
-        print(metadict)
-        postdict["id"] = str(id)
-        postdict["metadata"] = metadict
-        postdict["content"] = html_file
-        posts[id] = postdict
-        print(postdict)
-     
-        id += 1
-
-    return posts
 
 if __name__ == "__main__":
     app.run(debug=False)

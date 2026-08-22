@@ -6,7 +6,7 @@ import Tag from "../components/tag.tsx";
 import SellOutlinedIcon from '@mui/icons-material/SellOutlined';
 
 interface Post {
-  id: number;
+  id: string;
   metadata: Metadata;
   content: string;
 }
@@ -32,7 +32,7 @@ const ArticleBox: React.FC<Post> = (props) => {
   return (
     <Paper elevation={12} className="article-card">
       <h2 className="text-dr-orange font-bold text-xl sm:text-2xl underline underline-offset-8 decoration-2 text-center">
-        <Link href={"/posts/" + props.id}>
+        <Link href={"/posts/" + props.id} className="article-card-link" aria-label={`Read ${props.metadata.title}`}>
             {props.metadata.title}
         </Link>
       </h2>
@@ -49,9 +49,6 @@ const ArticleBox: React.FC<Post> = (props) => {
       <p className="text-dr-foreground article-card-description">{props.metadata.description}</p>
       <Chip
         label="Read More"
-        component={Link}
-        href={"/posts/" + props.id}
-        clickable
       />
     </Paper>
   );

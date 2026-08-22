@@ -90,6 +90,11 @@ code {
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { .page-loading-track span { animation-duration: 2s; } }
 
+.contact-list li { border-radius: .3rem; transition: background-color .2s ease; }
+.contact-list li:hover, .contact-list li:focus-within { background: rgba(68, 71, 90, .55); }
+.contact-list a { color: #8be9fd; border-radius: .2rem; text-decoration: underline; text-underline-offset: .2rem; }
+.contact-list a:hover, .contact-list a:focus-visible { color: #f8f8f2; outline: 2px solid #8be9fd; outline-offset: 3px; }
+
 @font-face {
   font-family: "SpaceMono Nerd Font";
   src: url("../public/fonts/SpaceMonoNerdFont-Regular.ttf") format("truetype");
