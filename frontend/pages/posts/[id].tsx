@@ -1,3 +1,4 @@
+import Pixel from "../../components/pixel";
 import { GetServerSideProps } from "next";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
@@ -113,7 +114,7 @@ useEffect(() => {
   }
 
   if (isNotFound) {
-    return <Layer><div className="posts-state" role="status">Post not found.<Link href="/posts" className="back-to-posts">← Back to Posts</Link></div></Layer>;
+    return <Layer><div className="posts-state" role="status"><Pixel name="astronaut" size={120} />Post not found.<Link href="/posts" className="back-to-posts">← Back to Posts</Link></div></Layer>;
   }
 
   if (!article) {

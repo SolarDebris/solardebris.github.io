@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>@media (prefers-reduced-motion: no-preference) { #cursor { animation: blink 1.4s steps(1) infinite } @keyframes blink { 55% { opacity:0 } } }</style>
+  <path fill="#bd93f9" d="M2 1h12v1h1v9h-1v1H2v-1H1V2h1zM2 13h12v2H2z"/>
+  <path fill="#282a36" d="M3 3h10v7H3z"/>
+  <path fill="#8be9fd" d="M4 4h2v1h1v1h1v1H7v1H6v1H4V8h1V7h1V6H5V5H4z"/>
+  <path id="cursor" fill="#8be9fd" d="M9 8h3v1H9z"/>
+  <path fill="#ffeec2" d="M4 13h2v1H4zM7 13h2v1H7zM10 13h2v1h-2z"/>
+</svg>

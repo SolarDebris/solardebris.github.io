@@ -1,3 +1,4 @@
+import Head from "next/head";
 import type { AppProps } from "next/app";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
@@ -22,6 +23,7 @@ export default function App({ Component, pageProps }: AppProps) {
   }, [router]);
 
   return <>
+    <Head><link rel="icon" type="image/svg+xml" href="/pixels/sun.svg" /></Head>
     {isNavigating && <div className="page-loading" role="status" aria-live="polite">
       <div className="page-loading-track"><span /></div>
       <span className="sr-only">Loading page...</span>

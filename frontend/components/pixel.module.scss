@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  .satellite, .astronaut {
+    animation: float 3s steps(3) infinite alternate;
+  }
+
+  .disk:hover {
+    animation: hop .45s steps(2) alternate 2;
+  }
+}
+
+@keyframes float {
+  to { transform: translateY(-6px); }
+}
+
+@keyframes hop {
+  to { transform: translateY(-4px); }
+}

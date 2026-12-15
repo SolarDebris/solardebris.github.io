@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <style>@media (prefers-reduced-motion: no-preference) { #rider { animation: ride 2.6s steps(2) infinite alternate } @keyframes ride { to { transform: translate(1px,-1px) } } }</style>
+  <g id="rider">
+    <path fill="#bd93f9" d="M5 5h3v4H6v2H4V6h1z"/>
+    <path fill="#ffeec2" d="M9 2h5v1h1v1h-1v3h1v1h-2v1h2V8h2V7h2v2h-2v1h-2v1h-2v1h2v1h1v2h-3v-1h-2v-1h-1v2H9v2H6v-2h1v-2h1v-3H7v2H5V9h1V8h2V7H7V4h1V3h1z"/>
+    <path fill="#282a36" d="M10 3h4v4h-4V6H9V4h1z"/>
+    <path fill="#ff914d" d="M11 4h5v2h-5z"/>
+    <path fill="#bd93f9" d="M10 9h2v2h-2z"/>
+    <path fill="#ff914d" d="M1 18h2v-1h3v-1h4v-1h3v-1h4v-1h3v1h-1v1h-2v1h-4v1h-3v1H6v1H1z"/>
+  </g>
+  <path fill="#69deed" d="M4 22h3v-1h2v-1h2v-1h2v-1h2v-1h5v1h2v3h-1v-2h-3v1h-1v1h1v1h2v1H4z"/>
+  <path fill="#b5f6ff" d="M11 19h2v-1h2v-1h5v1h-5v1h-2v1h-2z"/>
+</svg>

@@ -1,3 +1,4 @@
+import Pixel from "../../components/pixel";
 import localFont from 'next/font/local';
 import React, { useEffect, useState } from "react";
 import "./article.scss";
@@ -67,8 +68,9 @@ useEffect(() => { if (!initialError && Object.keys(initialPosts).length === 0) {
   return (
     <Layer>
         <div className="flex justify-center px-4 py-6 sm:py-10">
-          <div className="pt-6 sm:pt-14 bg-dr-current_line/40 w-full sm:w-3/5 h-full rounded-lg max-w-4xl">
-            <div className="text-4xl sm:text-5xl text-dr-red font-grotesk font-bold px-5 py-8 sm:p-10 sm:pb-5 flex justify-center text-center">
+          <div className="pt-6 sm:pt-10 bg-dr-current_line/40 w-full h-full rounded-lg max-w-4xl">
+            <div className="text-4xl sm:text-5xl text-dr-purple font-bold pt-3 pb-6 flex flex-col gap-4 items-center">
+              <Pixel name="disk" size={64} />
               <h1 className={spaceGrotesk.className}>Posts</h1>
             </div>
             {isLoading && <div className="posts-state" role="status"><span className="posts-state-dot" />Loading posts...</div>}

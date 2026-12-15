@@ -1,75 +1,43 @@
-import "/app/globals.scss";
-import {
-  Apple,
-  Code,
-  EmojiFlags,
-  VpnKey,
-  Surfing,
-  CellTower,
-  //AdbIcon, 
-  //AirplayIcon,
-  //AndriodIcon,
-  //BluetoothOutlinedIcon,
-  //CatchingPokemonOutlinedIcon,
-  //CoffeeOutlinedIcon,
-  //LteMobiledataOutlinedIcon,
-  //GamesOutlinedIcon,
-  //HeadphonesOutlinedIcon,
+import Link from "next/link";
+import Layout from "../components/layout";
+import Pixel from "../components/pixel";
 
-} from "@mui/icons-material";
-import Layout from "../components/layout.tsx";
-import localFont from "next/font/local";
+export default function Home() {
+  const linkStyle = "flex items-center gap-4 rounded-lg border border-dr-comment/60 bg-dr-current_line/40 px-5 py-4 text-xl font-grotesk hover:border-dr-cyan focus-visible:border-dr-cyan";
 
-
-const spaceGrotesk = localFont({
-    src: '../public/fonts/SpaceGrotesk-Regular.ttf',
-    display: 'swap',
-})
-
-const Home = () => {
   return (
-
     <Layout>
-    <div className="flex justify-center px-4 py-6 sm:py-10">
-      <div className="pt-6 sm:pt-14 bg-dr-current_line/40 w-full sm:w-3/5 max-w-4xl h-full rounded-lg">
-        <div className="text-4xl sm:text-5xl text-dr-red font-bold p-5 sm:p-10 flex justify-center text-center">
-          <h1 className={spaceGrotesk.className}>About Me</h1>
+      <div className="mx-auto max-w-4xl px-6 py-10 sm:py-20">
+        <div className="flex flex-col-reverse items-center gap-6 sm:flex-row sm:justify-between">
+          <div>
+            <p className="text-dr-cyan font-mono">$ whoami</p>
+            <h1 className="font-grotesk font-bold text-4xl md:text-6xl mt-3">
+              Alex <span className="text-dr-comment">/</span> <span className="text-dr-purple">SolarDebris</span>
+            </h1>
+            <p className="mt-4 text-xl sm:text-2xl font-grotesk">Security researcher &amp; CTF player</p>
+            <p className="mt-4 max-w-lg leading-relaxed">
+              I research vulnerabilities in embedded systems, network stacks, and occasionally basebands.
+              I also enjoy pwn and reverse engineering challenges, emulation, and working with Binary Ninja.
+            </p>
+          </div>
+          <div className="flex scale-75 -my-6 sm:my-0 sm:scale-100">
+            <Pixel name="surfer" size={192} />
+          </div>
         </div>
-        <div className="text-base sm:text-lg text-dr-foreground p-5 px-6 sm:px-28 flex justify-center leading-relaxed">
-          Hi my name is Alex. I&apos;m a security researcher and ctf player. My work,
-          projects, and interests include:
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <Link className={linkStyle} href="/posts">
+            <Pixel name="disk" size={48} />
+            CTF writeups <span aria-hidden="true" className="ml-auto text-dr-cyan">→</span>
+          </Link>
+          <a className={linkStyle} href="https://github.com/SolarDebris?tab=repositories">
+            <Pixel name="terminal" size={48} />
+            GitHub projects <span aria-hidden="true" className="ml-auto text-dr-cyan">↗</span>
+          </a>
         </div>
-        <div className="text-base sm:text-lg text-dr-foreground px-8 sm:px-36 pb-10 sm:pb-16 flex justify-center">
-          <ul className="list-disc space-y-2 w-full">
-            <li>
-                PWN and RE <EmojiFlags />
-            </li>
-            <li>
-                VR on Low Level Network Stacks
-            </li>
-            <li>
-                Embedded Vulnerability Research <Apple />
-            </li>
-            <li>
-                Emulation
-            </li>
-            <li>
-                A little bit of baseband vr <CellTower />
-            </li>
-            <li>
-                Surfing <Surfing /> and Snowboarding
-            </li>
-            <li>
-                Binary Ninja <Code />
-            </li>
-
-            <li>Chess</li>
-          </ul>
-        </div>
+        <p className="mt-10 border-t border-dr-current_line pt-6 leading-relaxed">
+          Away from the keyboard, I like surfing, snowboarding, and chess.
+        </p>
       </div>
-    </div>
     </Layout>
   );
-};
-
-export default Home;
+}

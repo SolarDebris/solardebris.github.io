@@ -1,3 +1,4 @@
+import Pixel from "../../components/pixel";
 import "/app/globals.scss";
 import Layout from "../../components/layout.tsx";
 import { Paper, Box, Stack, CssBaseline, Container } from "@mui/material";
@@ -14,8 +15,9 @@ const Contact = () => {
   return (
     <Layout> 
         <div className="flex justify-center px-4 py-6 sm:py-10">
-          <div className="pt-6 sm:pt-14 bg-dr-current_line/40 w-full sm:w-2/5 h-full rounded-lg max-w-4xl">
-            <div className="text-4xl sm:text-5xl text-dr-red font-bold px-5 py-8 sm:p-10 flex justify-center text-center">
+          <div className="pt-6 sm:pt-10 bg-dr-current_line/40 w-full h-full rounded-lg max-w-xl">
+            <div className="text-4xl sm:text-5xl text-dr-purple font-bold pt-3 pb-6 flex flex-col gap-4 items-center">
+              <Pixel name="satellite" size={80} />
               <h1 className={spaceGrotesk.className}>Contact Me</h1>
             </div>
             <div className="text-base sm:text-lg text-dr-foreground px-6 pb-10 sm:pb-16 flex justify-center">
