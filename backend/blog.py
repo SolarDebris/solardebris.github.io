@@ -2,11 +2,21 @@ from glob import glob
 from pathlib import Path
 
 from flask import Flask, jsonify
-from flask_cors import CORS
 
 
 app = Flask(__name__)
-CORS(app, methods=["GET"], origins="*", send_wildcard=True)
+
+
+@app.after_request
+def set_security_headers(response):
+    # The API is only consumed same-origin through the frontend's /api proxy,
+    # so no cross-origin access is granted.
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
+
 
 CONTENT_ROOT = Path(__file__).resolve().parent.parent
 BLOG_ENTRIES = CONTENT_ROOT / "blog_entries"

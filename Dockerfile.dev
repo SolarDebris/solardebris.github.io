@@ -3,7 +3,7 @@ FROM node:20-bookworm
 ENV API_URL=http://127.0.0.1:5000
 RUN apt-get -o Acquire::Check-Date=false -o Acquire::Check-Valid-Until=false update \
     && apt-get install -y --no-install-recommends python3 python3-pip \
-    && pip3 install --break-system-packages flask flask-cors gunicorn \
+    && pip3 install --break-system-packages flask gunicorn \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
