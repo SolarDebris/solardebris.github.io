@@ -37,7 +37,9 @@ rm -rf "$backup_dir"
 mv ./html_files "$backup_dir"
 mv "$generated_dir" ./html_files
 
-if ! (cd ./frontend && npm run build); then
+# Install whatever the pulled lockfile asks for before building; a stale
+# node_modules makes the build fail and the old site stays up.
+if ! (cd ./frontend && npm ci && npm run build); then
   rm -rf ./html_files
   mv "$backup_dir" ./html_files
   echo "Frontend build failed; restored the previous generated articles" >&2
