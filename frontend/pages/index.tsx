@@ -16,7 +16,7 @@ export default function Home() {
             </h1>
             <p className="mt-4 text-xl sm:text-2xl font-grotesk">Security researcher &amp; CTF player</p>
             <p className="mt-4 max-w-lg leading-relaxed">
-              I'm a security researcher that has interest in browsers, linux kernel and embedded devices.
+              I am a security researcher with interest in embedded systems, browsers, and other things.
               I also enjoy pwn and reverse engineering challenges, emulation, and working with Binary Ninja.
             </p>
           </div>
