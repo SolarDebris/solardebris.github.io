@@ -2,7 +2,10 @@ import Pixel from "../../components/pixel";
 import "/app/globals.scss";
 import Layout from "../../components/layout.tsx";
 import { Paper, Box, Stack, CssBaseline, Container } from "@mui/material";
-import { Twitter, Markunread, GitHub, LinkedIn } from "@mui/icons-material";
+import Twitter from "@mui/icons-material/Twitter";
+import Markunread from "@mui/icons-material/Markunread";
+import GitHub from "@mui/icons-material/GitHub";
+import LinkedIn from "@mui/icons-material/LinkedIn";
 import localFont from "next/font/local";
 
 
